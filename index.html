@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Tin 24h - Trang chủ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter (as required, but will try to mimic simple font style) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif; /* Keeping Inter as per instructions, but minimizing custom styles */
+            background-color: #f0f2f5; /* Light gray similar to BuaXua background */
+            color: #333;
+        }
+        /* Cập nhật màu sắc cho thanh trên cùng */
+        .header-top {
+            background-color: #0B3B7E; /* Deep, professional blue */
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        /* Cập nhật màu sắc cho header chính (logo và icon xã hội) */
+        .header-main {
+            background-color: #1E3A8A; /* Richer, sophisticated indigo */
+            color: white;
+            padding: 15px 0;
+            display: flex; /* Ensure flexbox for alignment */
+            align-items: center; /* Vertically align items */
+            justify-content: space-between; /* Space out logo and social icons */
+        }
+        /* Cập nhật màu sắc cho thanh điều hướng chính */
+        .main-nav-bar {
+            background-color: #3B82F6; /* Vibrant but not too bright blue */
+            color: white;
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            padding: 8px 15px;
+            display: block;
+            white-space: nowrap;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: background-color 0.2s ease-in-out; /* Smooth transition */
+        }
+        /* Cập nhật màu sắc hover cho link điều hướng */
+        .nav-link:hover {
+            background-color: #2563EB; /* Darker blue on hover */
+        }
+        /* Active state for navigation links */
+        .nav-link.active {
+            background-color: #1976d2; /* Even darker blue for active state */
+            font-weight: 700; /* Bolder for active */
+        }
+        /* Cập nhật màu sắc cho khu vực tìm kiếm */
+        .search-container {
+            background-color: #DBEAFE; /* Very light, subtle blue */
+            padding: 15px 0;
+            border-bottom: 1px solid #93C5FD; /* Lighter border color */
+        }
+        /* Cập nhật màu sắc nút tìm kiếm */
+        .search-button {
+             background-color: #3B82F6; /* Matches nav bar */
+             color: white;
+             transition: background-color 0.2s ease-in-out;
+        }
+        .search-button:hover {
+            background-color: #2563EB; /* Darker blue on hover */
+        }
+
+        /* --- Content Card Styles --- */
+        .content-card {
+            border: 1px solid #d9e0e8; /* Lighter, subtle border */
+            background-color: white;
+            margin-bottom: 20px;
+            border-radius: 6px; /* Slightly more rounded corners */
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+        .content-card:hover {
+            transform: translateY(-5px); /* Lift effect increased */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.18); /* Stronger but smooth shadow on hover */
+        }
+
+        .card-category {
+            background-color: #f2f5f7; /* Very light gray for category background */
+            color: #4a5568; /* Darker text for category */
+            padding: 10px 18px; /* More padding, slightly different horizontal */
+            font-weight: 700; /* Bolder category */
+            font-size: 0.85rem; /* Slightly smaller, more refined */
+            border-bottom: 1px solid #e2e8f0; /* Soft border below category */
+            text-transform: uppercase;
+            letter-spacing: 0.7px; /* Increased letter spacing for emphasis */
+        }
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .card-content-body {
+            padding: 18px; /* Increased padding */
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-title {
+            font-size: 1.3rem; /* Larger title for prominence */
+            font-weight: 800; /* Extra bold title */
+            color: #1A237E;
+            margin-bottom: 10px; /* Increased space below title */
+            line-height: 1.4;
+        }
+        .card-description {
+            font-size: 0.95rem; /* Slightly larger description font */
+            color: #4a5568; /* Darker for better contrast */
+            line-height: 1.6; /* More generous line height for readability */
+            flex-grow: 1;
+            margin-bottom: 12px; /* Increased space */
+        }
+        .view-more {
+            font-size: 0.9rem; /* Slightly larger "Xem chi tiết" */
+            color: #3B82F6;
+            text-decoration: none;
+            font-weight: 700; /* Bolder */
+            transition: color 0.2s ease-in-out;
+            align-self: flex-start;
+            padding-top: 5px; /* Add a little padding above the link */
+        }
+        .view-more:hover {
+            color: #2563EB;
+            text-decoration: underline;
+        }
+
+        /* --- Category Header Image Styles --- */
+        .category-header-image-wrapper {
+            margin-bottom: 30px; /* Space below the image */
+        }
+        .category-header-image {
+            width: 100%;
+            height: 150px; /* Fixed height for the header image */
+            object-fit: cover;
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: opacity 0.3s ease-in-out; /* Smooth transition for image change */
+        }
+        @media (max-width: 768px) {
+            .category-header-image {
+                height: 120px; /* Shorter image on mobile */
+            }
+        }
+        /* --- Modal specific styles - Refined for professionalism --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7); /* Even darker overlay */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-content {
+            background-color: #ffffff; /* Pure white background */
+            padding: 40px; /* Much larger padding */
+            border: none;
+            width: 95%;
+            max-width: 950px; /* Wider modal for content */
+            border-radius: 12px; /* More rounded corners */
+            box-shadow: 0 12px 28px rgba(0,0,0,0.4); /* Stronger, more elegant shadow */
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: left;
+        }
+        .close-button {
+            color: #555; /* Darker close button */
+            font-size: 36px; /* Larger close button */
+            position: absolute;
+            top: 20px; /* Adjusted position */
+            right: 30px; /* Adjusted position */
+            cursor: pointer;
+            transition: color 0.2s ease-in-out;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #111; /* Even darker on hover */
+            text-decoration: none;
+        }
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 400px; /* Taller image in modal */
+            object-fit: cover;
+            border-radius: 8px; /* Rounded image corners */
+            margin-bottom: 25px; /* More space below image */
+        }
+        .modal-category {
+            font-size: 1.05rem; /* Slightly larger category */
+            color: #718096; /* Muted, professional color */
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px; /* Increased letter spacing */
+        }
+        .modal-title {
+            font-size: 2.6rem; /* Significantly larger title */
+            font-weight: 800; /* Extra bold */
+            color: #1A237E;
+            margin-bottom: 20px; /* More space below title */
+            line-height: 1.25; /* Tighter line height for large title */
+        }
+        .modal-full-content {
+            font-size: 1.15rem; /* Larger content font */
+            line-height: 1.8; /* Generous line height for readability of long paragraphs */
+            color: #2d3748; /* Darker text for readability */
+            text-align: justify; /* Justify text for a professional look */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Top -->
+    <div class="header-top">
+        <div class="container mx-auto px-4 flex justify-end items-center space-x-4">
+            <a href="#" class="text-white hover:underline">Liên Hệ</a>
+            <a href="#" class="text-white hover:underline">FAQ</a>
+        </div>
+    </div>
+
+    <!-- Main Header Section - Improved -->
+    <header class="header-main">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <!-- Logo area -->
+            <div class="flex items-center space-x-2">
+                <a href="#" class="text-4xl font-extrabold text-white tracking-wide">Tin 24h</a>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-white hover:text-gray-300 transform hover:scale-110 transition-transform duration-200"><i class="fab fa-facebook-f text-xl"></i></a>
+                <a href="#" class="text-white hover:text-gray-300 transform hover:scale-110 transition-transform duration-200"><i class="fab fa-youtube text-xl"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Bar - Improved -->
+    <nav class="main-nav-bar">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between md:justify-start" id="main-nav-links">
+            <a href="#" class="nav-link active" data-filter="all">Trang Chủ</a>
+            <a href="#" class="nav-link" data-filter="Massage Toàn Thân">Massage</a>
+            <a href="#" class="nav-link" data-filter="Xã Hội">Xã Hội</a>
+            <a href="#" class="nav-link" data-filter="Đời Sống">Đời Sống</a>
+            <a href="#" class="nav-link" data-filter="Kinh Tế">Kinh Tế</a>
+            <a href="#" class="nav-link" data-filter="Công Nghệ">Công Nghệ</a>
+            <a href="#" class="nav-link" data-filter="Tư Vấn">Tư Vấn</a>
+        </div>
+    </nav>
+
+    <!-- Search Input Section -->
+    <div class="search-container">
+        <div class="container mx-auto px-4 flex justify-center">
+            <div class="relative w-full max-w-2xl">
+                <input type="text" placeholder="Tìm kiếm tin tức và dịch vụ..." class="w-full pl-4 pr-12 py-2 border border-gray-400 focus:outline-none focus:border-blue-500 text-gray-700">
+                <button class="absolute inset-y-0 right-0 px-4 flex items-center search-button">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <main class="container mx-auto px-4 py-6">
+        <!-- Category Header Image Section -->
+        <div class="category-header-image-wrapper mb-8 rounded-lg overflow-hidden shadow-md">
+            <img id="categoryHeaderImage" src="https://picsum.photos/id/1040/1200/150" alt="Hình ảnh chủ đề" class="category-header-image">
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="content-cards-container">
+
+            <!-- Content Card 1: Massage Toàn Thân (Massage content) -->
+            <div class="content-card" data-category="Massage Toàn Thân" data-title="Liệu Pháp Massage Thuỷ Tiên Truyền Thống" data-image="https://picsum.photos/id/5/400/180" data-full-content="Tận hưởng 60 phút thư giãn sâu với các kỹ thuật xoa bóp, nhào nặn giúp giảm căng thẳng cơ bắp, cải thiện lưu thông máu và mang lại cảm giác thư thái toàn diện. Đây là liệu pháp lý tưởng cho những người làm việc căng thẳng, ít vận động hoặc muốn tìm lại sự cân bằng cho cơ thể và tâm trí. Liệu trình giúp cơ bắp được thả lỏng, giảm đau nhức và tăng cường năng lượng, mang đến sự sảng khoái và phục hồi tinh thần.">
+                <div class="card-category">Massage Toàn Thân</div>
+                <img src="https://img.freepik.com/premium-photo/thai-spa-massage-is-soothing-massage-therapy-specifically-designed-women-promote-relaxation_908985-14100.jpg" alt="Massage Thụy Điển" class="card-image">
+                <div class="card-content-body">
+                    <a href="#" class="card-title block">
+                        Liệu Pháp Massage Thuỷ Tiên Truyền Thống
+                    </a>
+                    <p class="card-description mb-2">
+                        Tận hưởng 60 phút thư giãn sâu với các kỹ thuật xoa bóp, nhào nặn giúp giảm căng thẳng cơ bắp, cải thiện lưu thông máu và mang lại cảm giác thư thái toàn diện.
+                    </p>
+                    <a href="#" class="view-more" onclick="event.stopPropagation();">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Content Card 2: Massage Chân (Massage content) -->
+            <div class="content-card" data-category="Massage Chân" data-title="Massage Chân Thư Giãn Và Bấm Huyệt" data-image="https://picsum.photos/id/1071/400/180" data-full-content="Liệu trình 45 phút tập trung vào đôi chân mệt mỏi. Các kỹ thuật bấm huyệt chuyên sâu giúp giảm đau nhức, kích thích các huyệt đạo, mang lại cảm giác nhẹ nhàng, sảng khoái cho đôi chân. Đây là giải pháp hoàn hảo để phục hồi sức sống cho đôi chân sau một ngày dài di chuyển hoặc đứng nhiều, đồng thời hỗ trợ cải thiện tuần hoàn máu, giảm sưng tấy và mệt mỏi.">
+                <div class="card-category">Massage Chân</div>
+                <img src="https://a.storyblok.com/f/97382/2000x1500/bed8bd4c9c/pre-and-post-massage-rituals-cover.png" alt="Massage Chân" class="card-image">
+                <div class="card-content-body">
+                    <a href="#" class="card-title block">
+                        Massage Chân Thư Giãn Và Bấm Huyệt
+                    </a>
+                    <p class="card-description mb-2">
+                        Liệu trình 45 phút tập trung vào đôi chân mệt mỏi. Các kỹ thuật bấm huyệt chuyên sâu giúp giảm đau nhức, kích thích các huyệt đạo, mang lại cảm giác nhẹ nhàng, sảng khoái.
+                    </p>
+                    <a href="#" class="view-more" onclick="event.stopPropagation();">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Content Card 3: Vấn đề xã hội -->
+            <div class="content-card" data-category="Xã Hội" data-title="Thách Thức Của Giới Trẻ Trong Thị Trường Lao Động Hiện Đại" data-image="https://picsum.photos/id/1005/400/180" data-full-content="Bài viết phân tích sâu về các áp lực tìm việc, duy trì công việc và phát triển sự nghiệp mà giới trẻ đang đối mặt trong bối cảnh nền kinh tế toàn cầu nhiều biến động. Từ vấn đề kỹ năng mềm, kinh nghiệm làm việc đến sự cạnh tranh gay gắt, tất cả đều tạo nên những thách thức đáng kể cho thế hệ Gen Z và Millennials khi bước vào thị trường lao động. Bài viết cũng đưa ra các giải pháp và lời khuyên để giới trẻ có thể vượt qua những khó khăn này.">
+                <div class="card-category">Xã Hội</div>
+                <img src="https://picsum.photos/id/1005/400/180" alt="Thị trường lao động" class="card-image">
+                <div class="card-content-body">
+                    <a href="#" class="card-title block">
+                        Thách Thức Của Giới Trẻ Trong Thị Trường Lao Động Hiện Đại
+                    </a>
+                    <p class="card-description mb-2">
+                        Bài viết phân tích sâu về các áp lực tìm việc, duy trì công việc và phát triển sự nghiệp mà giới trẻ đang đối mặt trong bối cảnh nền kinh tế toàn cầu nhiều biến động.
+                    </p>
+                    <a href="#" class="view-more" onclick="event.stopPropagation();">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Content Card 4: Tin kinh tế -->
+            <div class="content-card" data-category="Kinh Tế" data-title="Thị Trường Chứng Khoán Toàn Cầu Và Những Biến Động Khó Lường" data-image="https://picsum.photos/id/342/400/180" data-full-content="Cập nhật tình hình thị trường chứng khoán quốc tế trong nửa đầu năm 2025, phân tích các yếu tố vĩ mô và vi mô đang ảnh hưởng đến giá cổ phiếu và đưa ra dự báo xu hướng trong quý tới. Bài viết cũng đề cập đến các chiến lược đầu tư hiệu quả trong thời kỳ đầy biến động này, giúp nhà đầu tư đưa ra quyết định sáng suốt và tối ưu hóa lợi nhuận trong môi trường rủi ro.">
+                <div class="card-category">Kinh Tế</div>
+                <img src="https://bcp.cdnchinhphu.vn/Uploaded/nguyenhuythang/2021_11_25/ckvn.jpg" alt="Chứng khoán toàn cầu" class="card-image">
+                <div class="card-content-body">
+                    <a href="#" class="card-title block">
+                        Thị Trường Chứng Khoán Toàn Cầu Và Những Biến Động Khó Lường
+                    </a>
+                    <p class="card-description mb-2">
+                        Cập nhật tình hình thị trường chứng khoán quốc tế trong nửa đầu năm 2025, phân tích các yếu tố vĩ mô và vi mô đang ảnh hưởng đến giá cổ phiếu và đưa ra dự báo xu hướng trong quý tới.
+                    </p>
+                    <a href="#" class="view-more" onclick="event.stopPropagation();">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Content Card 5: Đời sống -->
+            <div class="content-card" data-category="Đời Sống" data-title="Bí Quyết Cân Bằng Cuộc Sống Và Công Việc Hiệu Quả" data-image="https://picsum.photos/id/1084/400/180" data-full-content="Khám phá những chiến lược và lời khuyên hữu ích từ các chuyên gia tâm lý để bạn có thể quản lý thời gian, giảm căng thẳng và tận hưởng cuộc sống trọn vẹn mà vẫn đạt hiệu quả cao trong công việc. Bài viết này sẽ giúp bạn xây dựng thói quen lành mạnh, ưu tiên các hoạt động cá nhân và duy trì sức khỏe tinh thần, tạo nên một lối sống cân bằng và hạnh phúc.">
+                <div class="card-category">Đời Sống</div>
+                <img src="https://www.hyperlogy.com/wp-content/uploads/2017/03/20151201091247_52723.jpg" alt="Cân bằng cuộc sống" class="card-image">
+                <div class="card-content-body">
+                    <a href="#" class="card-title block">
+                        Bí Quyết Cân Bằng Cuộc Sống Và Công Việc Hiệu Quả
+                    </a>
+                    <p class="card-description mb-2">
+                        Khám phá những chiến lược và lời khuyên hữu ích từ các chuyên gia tâm lý để bạn có thể quản lý thời gian, giảm căng thẳng và tận hưởng cuộc sống trọn vẹn mà vẫn đạt hiệu quả cao trong công việc.
+                    </p>
+                    <a href="#" class="view-more" onclick="event.stopPropagation();">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Content Card 6: Tin công nghệ -->
+            <div class="content-card" data-category="Công Nghệ" data-title="Sự Phát Triển Vượt Bậc Của Trí Tuệ Nhân Tạo Năm 2025" data-image="https://picsum.photos/id/1025/400/180" data-full-content="Tổng quan về những đột phá mới nhất trong lĩnh vực Trí tuệ Nhân tạo (AI) năm 2025, từ các mô hình ngôn ngữ tiên tiến, công nghệ thị giác máy tính đến ứng dụng trong y tế và tự động hóa công nghiệp. Bài viết cũng phân tích những tác động tiềm năng của AI đến nền kinh tế toàn cầu và cuộc sống hàng ngày của con người, mở ra một kỷ nguyên mới của sự phát triển công nghệ.">
+                <div class="card-category">Công Nghệ</div>
+                <img src="https://vinuni.edu.vn/wp-content/uploads/2024/12/su-phat-trien-cua-tri-tue-nhan-tao-vai-tro-cua-ai.jpg" alt="Trí tuệ nhân tạo" class="card-image">
+                <div class="card-content-body">
+                    <a href="#" class="card-title block">
+                        Sự Phát Triển Vượt Bậc Của Trí Tuệ Nhân Tạo Năm 2025
+                    </a>
+                    <p class="card-description mb-2">
+                        Tổng quan về những đột phá mới nhất trong lĩnh vực Trí tuệ Nhân tạo (AI), từ các mô hình ngôn ngữ tiên tiến đến ứng dụng trong y tế và tự động hóa, cùng những tác động tiềm năng đến tương lai của con người.
+                    </p>
+                    <a href="#" class="view-more" onclick="event.stopPropagation();">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Content Card 7: Tin xã hội khác -->
+            <div class="content-card" data-category="Xã Hội" data-title="Xu Hướng Học Trực Tuyến Sau Đại Dịch: Cơ Hội Và Thách Thức" data-image="https://picsum.photos/id/83/400/180" data-full-content="Nghiên cứu về sự phát triển mạnh mẽ của giáo dục trực tuyến sau đại dịch COVID-19. Bài viết phân tích những ưu điểm vượt trội như tính linh hoạt, khả năng tiếp cận rộng rãi, đồng thời chỉ ra các hạn chế và dự báo xu hướng tiếp theo của hình thức học tập này trong kỷ nguyên số, bao gồm sự tích hợp công nghệ VR/AR và các phương pháp giảng dạy đổi mới.">
+                <div class="card-category">Xã Hội</div>
+                <img src="https://butbi.hocmai.vn/wp-content/uploads/2023/10/hoc-truc-tuyen-xu-huong-giao-duc-tat-yeu-cua-ky-nguyen-cong-nghe-1.png" alt="Học trực tuyến" class="card-image">
+                <div class="card-content-body">
+                    <a href="#" class="card-title block">
+                        Xu Hướng Học Trực Tuyến Sau Đại Dịch: Cơ Hội Và Thách Thức
+                    </a>
+                    <p class="card-description mb-2">
+                        Nghiên cứu về sự phát triển mạnh mẽ của giáo dục trực tuyến, phân tích những ưu điểm, hạn chế và dự báo xu hướng tiếp theo của hình thức học tập này trong kỷ nguyên số.
+                    </p>
+                    <a href="#" class="view-more" onclick="event.stopPropagation();">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Content Card 8: Tin kinh tế khác -->
+            <div class="content-card" data-category="Kinh Tế" data-title="Đầu Tư Bất Động Sản Trong Bối Cảnh Lạm Phát Toàn Cầu" data-image="https://picsum.photos/id/119/400/180" data-full-content="Đánh giá thị trường bất động sản quốc tế và Việt Nam trước thách thức lạm phát toàn cầu. Bài viết cung cấp những lời khuyên chiến lược cho nhà đầu tư muốn bảo toàn và gia tăng tài sản trong giai đoạn này, bao gồm việc lựa chọn phân khúc thị trường, phân tích rủi ro và các giải pháp tài chính thông minh để tối ưu hóa lợi nhuận.">
+                <div class="card-category">Kinh Tế</div>
+                <img src="https://vcdn1-vnexpress.vnecdn.net/2025/07/10/Image-196743801-ExtractWord-0-7843-1123-1752113333.png?w=500&h=300&q=100&dpr=1&fit=crop&s=e14axWKzOsHdTJ_kaECUEA" alt="Bất động sản" class="card-image">
+                <div class="card-content-body">
+                    <a href="#" class="card-title block">
+                        Đầu Tư Bất Động Sản Trong Bối Cảnh Lạm Phát Toàn Cầu
+                    </a>
+                    <p class="card-description mb-2">
+                        Đánh giá thị trường bất động sản quốc tế và Việt Nam trước thách thức lạm phát. Bài viết cung cấp những lời khuyên chiến lược cho nhà đầu tư muốn bảo toàn và gia tăng tài sản trong giai đoạn này.
+                    </p>
+                    <a href="#" class="view-more" onclick="event.stopPropagation();">Xem chi tiết</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy;Copyright 2014 - 2025 Tin 24h. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- The Modal -->
+    <div id="detailModal" class="modal">
+        <!-- Modal content -->
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <img id="modalImage" class="modal-image" src="" alt="Hình ảnh">
+            <div id="modalCategory" class="modal-category"></div>
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <p id="modalFullContent" class="modal-full-content"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contentCards = document.querySelectorAll('.content-card');
+            const modal = document.getElementById('detailModal');
+            const closeButton = document.querySelector('.close-button');
+            const modalImage = document.getElementById('modalImage');
+            const modalCategory = document.getElementById('modalCategory');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalFullContent = document.getElementById('modalFullContent');
+            const mainContentGrid = document.getElementById('main-content-grid');
+
+            // Get navigation links and content cards container
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentCardsContainer = document.getElementById('content-cards-container');
+            const categoryHeaderImage = document.getElementById('categoryHeaderImage'); // New element
+
+            // Define category header images
+            const categoryImageData = {
+                'all': 'https://picsum.photos/id/1040/1200/150', // Default image for "Trang Chủ"
+                'Massage Toàn Thân': 'https://picsum.photos/id/22/1200/150',
+                'Xã Hội': 'https://picsum.photos/id/1062/1200/150',
+                'Đời Sống': 'https://picsum.photos/id/1016/1200/150',
+                'Kinh Tế': 'https://picsum.photos/id/145/1200/150',
+                'Công Nghệ': 'https://picsum.photos/id/1080/1200/150',
+                'Tư Vấn': 'https://picsum.photos/id/600/1200/150',
+                'Massage Chân': 'https://picsum.photos/id/111/1200/150'
+            };
+
+            // Function to update the category header image
+            function updateCategoryHeaderImage(category) {
+                const imageUrl = categoryImageData[category] || categoryImageData['all']; // Fallback to 'all'
+                categoryHeaderImage.src = imageUrl;
+                categoryHeaderImage.alt = `Hình ảnh chủ đề: ${category}`;
+            }
+
+            // Function to filter cards
+            function filterCards(category) {
+                contentCards.forEach(card => {
+                    const cardCategory = card.dataset.category;
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'flex'; // Show matching cards
+                    } else {
+                        card.style.display = 'none'; // Hide non-matching cards
+                    }
+                });
+                updateCategoryHeaderImage(category); // Update category header image when cards are filtered
+            }
+
+            // Add click event listeners to navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault(); // Prevent default link behavior
+
+                    // Remove active class from all links
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    // Add active class to the clicked link
+                    this.classList.add('active');
+
+                    const filterCategory = this.dataset.filter;
+                    filterCards(filterCategory);
+                });
+            });
+
+            // Initial filter to show all cards and default category header image when page loads
+            filterCards('all');
+
+
+            contentCards.forEach(card => {
+                card.addEventListener('click', function(event) {
+                    // Prevent clicks on 'Xem chi tiết' from bubbling up and opening modal twice
+                    if (event.target.classList.contains('view-more')) {
+                        event.stopPropagation();
+                    }
+
+                    const category = this.dataset.category;
+                    const title = this.dataset.title;
+                    const image = this.dataset.image; // Use the thematic image for the modal
+                    const fullContent = this.dataset.fullContent;
+
+                    modalCategory.textContent = category;
+                    modalTitle.textContent = title;
+                    modalImage.src = image;
+                    modalImage.alt = title;
+                    modalFullContent.textContent = fullContent;
+
+                    modal.style.display = 'flex'; // Use flex to center the modal
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling background
+                });
+
+                // Also make the "Xem chi tiết" link open the modal explicitly
+                const viewMoreLink = card.querySelector('.view-more');
+                if (viewMoreLink) {
+                    viewMoreLink.addEventListener('click', function(event) {
+                        event.preventDefault(); // Prevent default link behavior
+                        event.stopPropagation(); // Stop propagation to prevent card's click listener from firing twice
+
+                        // Re-trigger card click logic
+                        card.click();
+                    });
+                }
+            });
+
+            // Close the modal when clicking on the close button
+            closeButton.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = ''; // Restore scrolling
+            });
+
+            // Close the modal when clicking outside of the modal content
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = ''; // Restore scrolling
+                }
+            });
+        });
+    </script>
+</body>
+</html>
